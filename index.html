@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>יום הולדת שמח, מירי!</title>
+
+  <!--
+    ====================================================================
+    הנחיות להוספת קובצי האודיו כך שכולם יוכלו לשמוע:
+    1. אין צורך להמיר את הקבצים לטקסט!
+    2. שימו את שלושת קובצי האודיו באותה תיקייה שבה נמצא קובץ ה-HTML הזה:
+       - 1-44.ogg  (כרטיסייה 1: הילדה העצמאית והציירת)
+       - 1-10.ogg  (כרטיסייה 2: סיפור הגבינה הצהובה)
+       - 1-13.ogg  (כרטיסייה 3: הברכה מאמא)
+    3. המלצה חשובה: באייפון (Safari) קובצי .ogg לפעמים לא מתנגנים חלק.
+       מומלץ להמיר אותם ל-.mp3 ולשנות כאן בקוד את הסיומת ל-.mp3 (ואת type ל-audio/mpeg).
+    4. העלו את קובץ ה-HTML יחד עם שלושת קובצי האודיו לאחסון אתרים (כמו GitHub Pages).
+    ====================================================================
+  -->
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Amatic SC + Heebo (for tiny controls if needed) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Heebo:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --paper-bg: #fcfaf5;
+      --ink-dark: #4a3f46;
+      --ink-soft: #6e5f68;
+      --wc-pink: rgba(247, 198, 208, 0.52);
+      --wc-peach: rgba(253, 214, 185, 0.5);
+      --wc-sage: rgba(196, 224, 205, 0.48);
+      --wc-lavender: rgba(217, 204, 238, 0.45);
+      --wc-sky: rgba(192, 222, 240, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Amatic SC', cursive;
+      background-color: var(--paper-bg);
+      color: var(--ink-dark);
+      overflow-x: hidden;
+      min-height: 100vh;
+      /* Subtle watercolor paper texture */
+      background-image:
+        radial-gradient(ellipse 65% 50% at 15% 10%, var(--wc-pink) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 45% at 88% 12%, var(--wc-peach) 0%, transparent 65%),
+        radial-gradient(ellipse 55% 50% at 12% 48%, var(--wc-sage) 0%, transparent 68%),
+        radial-gradient(ellipse 60% 50% at 90% 52%, var(--wc-lavender) 0%, transparent 65%),
+        radial-gradient(ellipse 70% 55% at 50% 92%, var(--wc-sky) 0%, transparent 68%),
+        radial-gradient(ellipse 50% 40% at 25% 88%, var(--wc-pink) 0%, transparent 65%);
+      background-attachment: fixed;
+    }
+
+    /* Delicate paper grain overlay */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.25;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.18'/%3E%3C/svg%3E");
+    }
+
+    .font-ui {
+      font-family: 'Heebo', sans-serif;
+    }
+
+    /* Watercolor card aesthetic */
+    .wc-card {
+      background: rgba(255, 253, 249, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(205, 178, 170, 0.45);
+      border-radius: 28px 22px 30px 24px / 22px 28px 24px 30px;
+      box-shadow:
+        0 14px 34px rgba(138, 108, 114, 0.1),
+        0 4px 12px rgba(138, 108, 114, 0.06),
+        inset 0 0 32px rgba(253, 232, 224, 0.35);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .wc-card:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 18px 40px rgba(138, 108, 114, 0.14),
+        0 6px 16px rgba(138, 108, 114, 0.08),
+        inset 0 0 36px rgba(253, 232, 224, 0.45);
+    }
+
+    /* Watercolor decorative corner splash inside cards */
+    .card-splash {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.42;
+      z-index: 0;
+    }
+
+    /* Soft hand-drawn button */
+    .wc-btn {
+      font-family: 'Amatic SC', cursive;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      transition: all 0.25s ease;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .wc-btn:active {
+      transform: scale(0.96);
+    }
+
+    .wc-btn-primary {
+      background: linear-gradient(135deg, #e7a5b3 0%, #eab99d 100%);
+      color: #3f2f34;
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 6px 16px rgba(224, 152, 160, 0.35);
+    }
+
+    .wc-btn-primary:hover {
+      filter: brightness(1.03);
+      box-shadow: 0 8px 20px rgba(224, 152, 160, 0.45);
+    }
+
+    .wc-btn-soft {
+      background: rgba(255, 255, 255, 0.78);
+      color: #5c4b52;
+      border: 1.5px dashed rgba(186, 150, 158, 0.65);
+    }
+
+    .wc-btn-soft:hover {
+      background: rgba(255, 245, 240, 0.95);
+      border-color: rgba(186, 150, 158, 0.95);
+    }
+
+    /* Custom audio player range styling */
+    input[type="range"].wc-progress {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(224, 200, 198, 0.48);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].wc-progress::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #d88f9e;
+      border: 2px solid #fffdf9;
+      box-shadow: 0 2px 6px rgba(138, 108, 114, 0.35);
+      cursor: pointer;
+    }
+
+    input[type="range"].wc-progress::-moz-range-thumb {
+    /* Soft watercolor audio player styling */
+    audio.wc-audio {
+      width: 100%;
+      height: 44px;
+      border-radius: 999px;
+      outline: none;
+      filter: sepia(12%) saturate(90%) contrast(98%);
+    }
+
+    /* Floating watercolor petals */
+    @keyframes floatPetal {
+      0% { transform: translateY(0px) rotate(0deg); opacity: 0.55; }
+      50% { transform: translateY(-16px) rotate(14deg); opacity: 0.85; }
+      100% { transform: translateY(0px) rotate(0deg); opacity: 0.55; }
+    }
+
+    .petal {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      animation: floatPetal 8s ease-in-out infinite;
+    }
+
+    /* Fade in reveal */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      animation: fadeUp 0.85s ease forwards;
+    }
+
+    .toast-msg {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+  </style>
+</head>
+<body class="relative">
+  <!-- Subtle paper grain -->
+  <div class="paper-grain"></div>
+
+  <!-- Floating watercolor hearts & petals -->
+  <svg class="petal top-16 right-6 w-10 h-10 md:w-14 md:h-14" style="animation-delay: 0s;" viewBox="0 0 64 64" fill="none">
+    <path d="M32 54C32 54 10 38 10 22C10 14 16 8 24 8C28.5 8 31 11 32 13C33 11 35.5 8 40 8C48 8 54 14 54 22C54 38 32 54 32 54Z" fill="#f3b6c4" fill-opacity="0.45"/>
+  </svg>
+  <svg class="petal top-1/3 left-4 w-12 h-12 md:w-16 md:h-16" style="animation-delay: 2.2s;" viewBox="0 0 64 64" fill="none">
+    <ellipse cx="32" cy="32" rx="18" ry="26" transform="rotate(-24 32 32)" fill="#f8d2b4" fill-opacity="0.45"/>
+  </svg>
+  <svg class="petal bottom-28 right-8 w-10 h-10 md:w-14 md:h-14" style="animation-delay: 4s;" viewBox="0 0 64 64" fill="none">
+    <ellipse cx="32" cy="32" rx="14" ry="24" transform="rotate(30 32 32)" fill="#b9d9c4" fill-opacity="0.42"/>
+  </svg>
+  <svg class="petal bottom-16 left-10 w-9 h-9 md:w-12 md:h-12" style="animation-delay: 1.5s;" viewBox="0 0 64 64" fill="none">
+    <path d="M32 54C32 54 10 38 10 22C10 14 16 8 24 8C28.5 8 31 11 32 13C33 11 35.5 8 40 8C48 8 54 14 54 22C54 38 32 54 32 54Z" fill="#c9b7e2" fill-opacity="0.38"/>
+  </svg>
+
+  <!-- Main Container -->
+  <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 py-10 md:py-16">
+
+    <!-- Header -->
+    <header class="text-center mb-10 md:mb-14 reveal">
+      <div class="inline-block relative mb-3">
+        <!-- Watercolor brush stroke behind title -->
+        <svg class="absolute -inset-x-8 -inset-y-3 w-[calc(100%+4rem)] h-[calc(100%+1.5rem)] -z-10 opacity-65" viewBox="0 0 360 90" preserveAspectRatio="none">
+          <path d="M18,52 C60,18 140,14 210,22 C275,28 330,18 345,46 C355,66 300,78 215,76 C125,74 45,82 14,62 Z" fill="#f7cfd6"/>
+        </svg>
+        <h1 class="text-6xl sm:text-7xl md:text-8xl font-bold tracking-wide text-[#46363c] leading-none">
+          יום הולדת שמח, מירי!
+        </h1>
+      </div>
+
+      <p class="text-3xl sm:text-4xl text-[#6c5860] mt-4 font-bold">
+        ברכות, סיפורים והקלטות מלאות אהבה מאמא
+      </p>
+
+      <!-- Delicate floral divider -->
+      <div class="flex items-center justify-center gap-3 mt-6 opacity-75">
+        <span class="h-[1.5px] w-16 sm:w-24 bg-gradient-to-l from-[#d8a2ae] to-transparent rounded-full"></span>
+        <svg class="w-7 h-7 text-[#d58f9f]" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <span class="h-[1.5px] w-16 sm:w-24 bg-gradient-to-r from-[#d8a2ae] to-transparent rounded-full"></span>
+      </div>
+    </header>
+
+    <!-- Cards Container (Read-only & Listen-only) -->
+    <main class="space-y-8 md:space-y-10">
+
+      <!-- כרטיסייה 1: הילדה העצמאית והציירת -->
+      <article class="wc-card p-6 sm:p-8 md:p-10 reveal" style="animation-delay: 0s;">
+        <svg class="card-splash" style="top:-28px; left:-28px; width:180px; height:180px;" viewBox="0 0 200 200" fill="none">
+          <path d="M98,18 C135,12 178,42 182,88 C186,136 154,178 106,184 C58,190 18,154 16,104 C14,56 58,24 98,18 Z" fill="#f7c9d2"/>
+        </svg>
+
+        <div class="relative z-10">
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-5 pb-3 border-b border-[#e5d2d2]/70">
+            <h2 class="text-4xl sm:text-5xl font-bold text-[#46363c]">
+              הילדה העצמאית והציירת
+            </h2>
+            <span class="text-2xl sm:text-3xl font-bold" style="color: #d88f9e;">
+              אמא שלך
+            </span>
+          </div>
+
+          <div class="text-[1.75rem] sm:text-[2rem] leading-[1.55] text-[#4e4147] mb-7 font-bold">
+            <p class="mb-4">אמא שלך הייתה מאוד עצמאית. היא הלכה לגן לבד ונסעה באוטובוס מרחק של שלוש תחנות לכיתה א' לבד, עם מפתח של הבית ועם הכרטיס של האוטובוס, ונסעה עם מזוודה קטנה לקייטנה בכרמל. היא הייתה קטנה מאוד איכותית.</p>
+            <p class="mb-4">היא אהבה לצייר — הציורים שלה אתם תראו אותם בספר. ולאח שלה הקטן היה יום הולדת של גיל חמש, והיא אמרה לי 'אמא, אני הולכת לצייר לדרור ציור מאוד יפה'. לקחה כל הצבעים, הלכה לגננת, אמרה לה 'תרשי לי', ועל כל הקיר — קיר גדול — ציירה שלגייה ושבעת הגמדים. ההורים שמה השתגעו, כאילו שהגמדים יוצאים מהתמונה. היה מאוד מאוד יפה.</p>
+            <p>וזהו, רק דברים טובים. היא כל הזמן מכבדת ולא פוגעת באף אחד — יכולה לפגוע בעצמה, אבל במישהו אחר היא לא פוגעת. ותשומת לב להורים. ואנחנו אוהבים אותה. אז להתראות, נתראה בקרוב. מזל טוב.</p>
+          </div>
+
+          <!-- Audio Player 1 -->
+          <div class="bg-[#fffaf4]/90 border border-[#e3cdcb]/80 rounded-3xl p-4 sm:p-5 shadow-inner">
+            <p class="text-2xl sm:text-3xl font-bold text-[#5e4d55] mb-2">להאזנה להקלטה:</p>
+            <!--
+              כאן שמים את הקובץ 1-44.ogg באותה תיקייה של קובץ ה-HTML.
+              אם המרתם ל-MP3 (מומלץ לאייפון), שנו את src ל-"1-44.mp3" ואת type ל-"audio/mpeg".
+            -->
+            <audio class="wc-audio" controls preload="metadata">
+              <source src="1-44.ogg" type="audio/ogg">
+              הדפדפן שלך אינו תומך בהשמעת קובץ שמע זה.
+            </audio>
+          </div>
+        </div>
+      </article>
+
+      <!-- כרטיסייה 2: סיפור הגבינה הצהובה -->
+      <article class="wc-card p-6 sm:p-8 md:p-10 reveal" style="animation-delay: 0.12s;">
+        <svg class="card-splash" style="bottom:-32px; right:-28px; width:190px; height:190px;" viewBox="0 0 200 200" fill="none">
+          <path d="M98,18 C135,12 178,42 182,88 C186,136 154,178 106,184 C58,190 18,154 16,104 C14,56 58,24 98,18 Z" fill="#fcd6b8"/>
+        </svg>
+
+        <div class="relative z-10">
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-5 pb-3 border-b border-[#e5d2d2]/70">
+            <h2 class="text-4xl sm:text-5xl font-bold text-[#46363c]">
+              סיפור הגבינה הצהובה
+            </h2>
+            <span class="text-2xl sm:text-3xl font-bold" style="color: #dfa078;">
+              זיכרון מתוק ומצחיק
+            </span>
+          </div>
+
+          <div class="text-[1.75rem] sm:text-[2rem] leading-[1.55] text-[#4e4147] mb-7 font-bold">
+            <p>אני אספר לך סיפור — כשהיית אצלנו תינוקת בגיל שבוע וחצי, אני הייתי במטבח ושמעתי אותך בוכה. הגעתי למיטה שלך וראיתי ששתקת. היא אמרה לי 'אמא, אל תדאגי, התינוקת כבר לא בוכה, היא הייתה רעבה'. אמרתי לה 'אוי ואבוי, מה עשית לה?' והיא אומרת לי 'נתתי לה גבינה צהובה'. מהר הרמתי אותה, הפכתי אותה, הוצאתי את הקובייה של הגבינה הצהובה והצלתי אותה! זה היה מדאיג ומצחיק ביחד.</p>
+          </div>
+
+          <!-- Audio Player 2 -->
+          <div class="bg-[#fffaf4]/90 border border-[#e3cdcb]/80 rounded-3xl p-4 sm:p-5 shadow-inner">
+            <p class="text-2xl sm:text-3xl font-bold text-[#5e4d55] mb-2">להאזנה להקלטה:</p>
+            <!--
+              כאן שמים את הקובץ 1-10.ogg באותה תיקייה של קובץ ה-HTML.
+              אם המרתם ל-MP3 (מומלץ לאייפון), שנו את src ל-"1-10.mp3" ואת type ל-"audio/mpeg".
+            -->
+            <audio class="wc-audio" controls preload="metadata">
+              <source src="1-10.ogg" type="audio/ogg">
+              הדפדפן שלך אינו תומך בהשמעת קובץ שמע זה.
+            </audio>
+          </div>
+        </div>
+      </article>
+
+      <!-- כרטיסייה 3: הברכה מאמא -->
+      <article class="wc-card p-6 sm:p-8 md:p-10 reveal" style="animation-delay: 0.24s;">
+        <svg class="card-splash" style="top:-24px; right:-30px; width:185px; height:185px;" viewBox="0 0 200 200" fill="none">
+          <path d="M98,18 C135,12 178,42 182,88 C186,136 154,178 106,184 C58,190 18,154 16,104 C14,56 58,24 98,18 Z" fill="#c3decb"/>
+        </svg>
+
+        <div class="relative z-10">
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-5 pb-3 border-b border-[#e5d2d2]/70">
+            <h2 class="text-4xl sm:text-5xl font-bold text-[#46363c]">
+              הברכה מאמא
+            </h2>
+            <span class="text-2xl sm:text-3xl font-bold" style="color: #7ea88c;">
+              בריאות, אושר ואהבה
+            </span>
+          </div>
+
+          <div class="text-[1.75rem] sm:text-[2rem] leading-[1.55] text-[#4e4147] mb-7 font-bold">
+            <p class="mb-4">אני מאחלת לך מזל טוב, בריאות, ושתמשיכי להיות טובה כמו שאת. אני אוהבת אותך, שאלוהים ישמור עלייך, ילדה בכורה שלי.</p>
+            <p>מרים! יום הולדת שמח, עד 120, אמן אמן, באושר ובבריאות, אמן!</p>
+          </div>
+
+          <!-- Audio Player 3 -->
+          <div class="bg-[#fffaf4]/90 border border-[#e3cdcb]/80 rounded-3xl p-4 sm:p-5 shadow-inner">
+            <p class="text-2xl sm:text-3xl font-bold text-[#5e4d55] mb-2">להאזנה להקלטה:</p>
+            <!--
+              כאן שמים את הקובץ 1-13.ogg באותה תיקייה של קובץ ה-HTML.
+              אם המרתם ל-MP3 (מומלץ לאייפון), שנו את src ל-"1-13.mp3" ואת type ל-"audio/mpeg".
+            -->
+            <audio class="wc-audio" controls preload="metadata">
+              <source src="1-13.ogg" type="audio/ogg">
+              הדפדפן שלך אינו תומך בהשמעת קובץ שמע זה.
+            </audio>
+          </div>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center mt-14 md:mt-16 pb-8">
+      <div class="inline-block relative px-8 py-4">
+        <svg class="absolute inset-0 w-full h-full -z-10 opacity-45" viewBox="0 0 260 70" preserveAspectRatio="none">
+          <path d="M12,38 C40,12 120,8 200,14 C240,18 256,36 244,52 C228,68 130,66 48,62 C18,60 4,50 12,38 Z" fill="#cde0d4"/>
+        </svg>
+        <p class="text-4xl sm:text-5xl font-bold text-[#4d4248]">
+          אוהבת אמא
+        </p>
+      </div>
+    </footer>
+  </div>
+
+</body>
+</html>
